@@ -1,4 +1,5 @@
 import { RecentInstallationsSection } from "@/components/home/RecentInstallationsSection";
+import { PhoneLink } from "@/components/PhoneLink";
 import { HeroEnquiryForm } from "@/components/HeroEnquiryForm";
 import { getImageProps } from "next/image";
 import { preload } from "react-dom";
@@ -656,7 +657,24 @@ export function SolutionPageTemplate({
       </section>
 
       <div className="fixed inset-x-0 bottom-0 z-50 border-t border-[var(--color-border)] bg-white/95 px-5 py-3 shadow-[0_-8px_24px_rgba(15,23,42,0.1)] backdrop-blur sm:hidden">
-        <SolutionCta button={primaryCta} className="w-full" />
+        <PhoneLink
+          href="tel:0477948079"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-black px-3 text-xs font-semibold !text-white transition hover:bg-black/85"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-4 w-4 shrink-0"
+          >
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.64a2 2 0 0 1-.45 2.11L8.01 9.74a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.86.29 1.74.5 2.64.62A2 2 0 0 1 22 16.92Z" />
+          </svg>
+          <span>Call 0477 948 079</span>
+        </PhoneLink>
       </div>
     </div>
   );

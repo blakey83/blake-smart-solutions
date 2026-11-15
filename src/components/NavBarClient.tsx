@@ -47,9 +47,33 @@ export default function NavBarClient({ enquiryCtas, logo }: {
             {logo}
           </Link>
 
+          {enquiryCta ? (
+            <button
+              type="button"
+              onClick={handleEnquiryClick}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-4 text-xs font-semibold text-black transition hover:bg-white/85 sm:hidden"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4 shrink-0"
+              >
+                <rect x="8" y="2" width="8" height="4" rx="1" />
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M8 4H6a2 2 0 0 0-2 2v7" />
+                <path d="m12 10 3 3M3 22l1-4 9-9a2.12 2.12 0 0 1 3 3l-9 9-4 1Z" />
+              </svg>
+              How can we help?
+            </button>
+          ) : null}
+
           <PhoneLink
             href="tel:0477948079"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-4 text-xs font-semibold !text-black transition hover:bg-white/85 lg:hidden"
+            className={`${enquiryCta ? "hidden sm:inline-flex" : "inline-flex"} min-h-12 items-center justify-center gap-2 rounded-full bg-white px-4 text-xs font-semibold !text-black transition hover:bg-white/85 lg:hidden`}
           >
             <svg
               aria-hidden="true"
