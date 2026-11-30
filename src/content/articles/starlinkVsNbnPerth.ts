@@ -190,7 +190,7 @@ export const starlinkVsNbnPerthContent: {
     {
       title: "Cost Comparison",
       paragraphs: [
-        "Starlink now offers several residential plans to match different households. Residential plans start from $75 per month for speeds up to 100 Mbps, with a 200 Mbps plan at $110 per month and the Residential Max plan at $150 per month. Customers can either purchase the Starlink hardware outright, typically around $599 AUD, or rent the standard kit from Starlink for $15 per month.",
+        "Starlink now offers several residential plans to match different households. Residential plans start from $75 per month for speeds up to 100 Mbps, with a 200 Mbps plan at $110 per month and the Residential Max plan at $150 per month. Customers can either purchase the Starlink hardware outright, typically around $599 AUD, or rent the standard kit from Starlink for free.",
         "By comparison, NBN plans generally start at around $60-$70 per month for entry-level speeds, while 100 Mbps and faster plans typically range from $90 to $140 per month, depending on the provider and available technology.",
         "If your property has access to a reliable FTTP connection, the NBN will often be the more affordable choice. However, for households limited to slower technologies such as FTTN, fixed wireless or unreliable alternative networks, many customers find Starlink's performance and reliability outweigh the additional equipment or installation costs.",
       ],

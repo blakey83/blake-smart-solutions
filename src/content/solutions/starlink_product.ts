@@ -81,9 +81,9 @@ export const starlinkProducts: Product[] = [
 ];
 
 export const starlinkSolutionContent: SolutionPageTemplateProps = {
-  headline: "Starlink Installation for $449 Including Roof Mount & Setup",
+  headline: "Starlink Installation for $499 Including Roof Mount & Setup",
   subHeadline:
-    "Have your Starlink professionally mounted, connected and tested by a local Perth installer. Your $449 Installation includes:",
+    "Have your Starlink professionally mounted, connected and tested by a local Perth installer. Your $499 Installation includes:",
   bulletPoints: [
     "Quality, Australian made mounting equipment designed for Australian conditions",
     "Fully protected cable routing and neat roof entry methods for a cleaner, more professional result. No loose cabling exposed across your roof",

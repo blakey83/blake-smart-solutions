@@ -214,7 +214,7 @@ export const isStarlinkWorthItContent: {
         {
           title: "Hardware",
           paragraphs: [
-            "The upfront cost for the Starlink kit, including dish, router, cables and mounting hardware, is usually around $599 in Australia depending on current promotions and shipping. You can also rent the kit from Starlink, which is currently $15 a month.",
+            "The upfront cost for the Starlink kit, including dish, router, cables and mounting hardware, is usually around $599 in Australia depending on current promotions and shipping. You can also rent the kit from Starlink for free.",
           ],
         },
         {
@@ -227,8 +227,8 @@ export const isStarlinkWorthItContent: {
         {
           title: "Professional installation",
           paragraphs: [
-            "You can install Starlink yourself, but if you need help, Blake Smart Solutions offers a complete single-storey installation for $399 to $599 using your Starlink kit, including all mounting gear. More complex installations and extra Wi-Fi work are quoted separately.",
-            "We offer a professional installation service that includes a Hills Australian-made mount, covered cable run, after-install support and a 10 year warranty for $399 to $599 for a standard single-storey home using your Starlink kit.",
+            "You can install Starlink yourself, but if you need help, Blake Smart Solutions offers a complete single-storey installation for $449 to $699 using your Starlink kit, including all mounting gear. More complex installations and extra Wi-Fi work are quoted separately.",
+            "We offer a professional installation service that includes a Hills Australian-made mount, covered cable run, after-install support and a 10 year warranty for $449 to $699 for a standard single-storey home using your Starlink kit.",
           ],
         },
         {
