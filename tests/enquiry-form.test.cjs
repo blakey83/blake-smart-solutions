@@ -33,6 +33,29 @@ function harness({ serviceOptions, selectedServices = [], presentation = 'inline
   walk(tree);
   return { nodes, states, calls, tracking, effects, submit: () => nodes.find(n => n.type === 'form').props.onSubmit({ preventDefault() {} }) };
 }
+test('blank messages are optional in the browser and server for every enquiry service', async () => {
+  const routeSource = fs.readFileSync('src/app/api/enquiry/route.ts', 'utf8');
+  const validationSource = routeSource.slice(0, routeSource.indexOf('async function createEspoCrmLead'));
+  const compiled = ts.transpileModule(`${validationSource}\nexports.validatePayload = validatePayload;`, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, esModuleInterop: true },
+  }).outputText;
+  const context = { exports: {}, require: () => ({}) };
+  vm.runInNewContext(compiled, context);
+  const productNames = ['General Quote Request', 'Example product', ...Object.values(content.enquiryModalContent).flatMap(value => value?.productNames ?? [])];
+  for (const presentation of ['inline', 'modal']) {
+    for (const productName of productNames) {
+      const h = harness({ presentation, productName });
+      h.states[0].message = '';
+      assert.ok(!h.nodes.find(n => n.type === 'textarea').props.required, productName);
+      await h.submit();
+      assert.equal(h.calls[0].payload.message, '');
+      const payload = { ...h.calls[0].payload, formStartedAt: Date.now() - 10000 };
+      assert.equal(context.exports.validatePayload(payload), null, productName);
+      assert.ok(context.exports.validatePayload({ ...payload, name: '' }));
+      assert.ok(context.exports.validatePayload({ ...payload, phone: '', email: '' }));
+    }
+  }
+});
 for (const presentation of ['inline', 'modal']) {
   test(`${presentation}: successful submission keeps endpoint, attribution and success tracking`, async () => {
     const h = harness({ presentation });
@@ -44,7 +67,7 @@ for (const presentation of ['inline', 'modal']) {
     assert.equal(h.calls[0].payload.productName, 'Starlink Installation');
     assert.equal(h.states[3].type, 'success');
     assert.deepEqual(h.tracking, ['submit']);
-    assert.equal(h.nodes.find(n => n.type === 'textarea').props.required, false);
+    assert.ok(!h.nodes.find(n => n.type === 'textarea').props.required);
     assert.equal(h.nodes.find(n => n.props?.name === 'contact').props.autoComplete, 'off');
   });
 }

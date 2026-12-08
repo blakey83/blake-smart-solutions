@@ -13,7 +13,7 @@ export const cctvSolutionContent: SolutionPageTemplateProps = {
   },
   specialOffer: {
     title:
-      "Western Australian Seniors Card members can now claim up to $400 per household on a new CCTV system",
+      "Western Australian Seniors Card members can now claimOn up to $400 per household on a new CCTV system",
     price: "",
   },
   headline:

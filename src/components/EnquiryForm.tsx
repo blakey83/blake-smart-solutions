@@ -6,7 +6,6 @@ import Link from "next/link";
 import { getEnquiryGclid } from "@/lib/adAttribution";
 import {
   enquiryModalContent,
-  enquiryProductContent,
 } from "@/content/components/siteContent";
 import type { Product } from "@/lib/types";
 import {
@@ -169,8 +168,6 @@ export function EnquiryForm({
 
   if (!isOpen || !product) return null;
 
-  const isStarlinkInstallationQuote =
-    product.name === enquiryProductContent.starlinkInstallation;
   const tailoredQuoteContent = SOLUTION_QUOTE_CONTENT.find(
     (content) => content.productNames.includes(product.name),
   );
@@ -376,7 +373,6 @@ export function EnquiryForm({
               value={formData.message}
               onChange={handleChange}
               rows={isInline ? 2 : 5}
-              required={!isStarlinkInstallationQuote}
               className={isInline ? "sm:col-span-2 min-w-0 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 outline-none transition focus:border-sky-500" : "w-full rounded-2xl border border-slate-200 px-4 py-3 text-base outline-none transition focus:border-sky-500"}
             />
 
