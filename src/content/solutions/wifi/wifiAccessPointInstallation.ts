@@ -1,4 +1,5 @@
 import type { SolutionPageTemplateProps } from "@/components/solutions/types";
+import { meshWifiComparisonContent } from "@/content/articles/wifi/meshWifiComparison";
 import { wifiSolutionContent } from "../wifiSolutionContent";
 import { solutionParagraphs, solutionText } from "../solutionText";
 
@@ -46,6 +47,11 @@ export const wifiAccessPointInstallation: SolutionPageTemplateProps = {
         ],
         [
           "Not sure whether you need one access point or several? We'll recommend a solution based on your property, existing equipment and coverage requirements, rather than simply selling you more hardware than you need.",
+        ],
+        [
+          "Still deciding between wired access points, mesh and a plug-in extender? Read our ",
+          { text: "mesh Wi-Fi vs extenders vs hardwired access points comparison", href: meshWifiComparisonContent.pagePath },
+          " to understand wireless backhaul, Ethernet connections and which option suits your Perth home.",
         ],
       ]),
       points: [

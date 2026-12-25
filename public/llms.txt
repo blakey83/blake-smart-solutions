@@ -60,6 +60,14 @@ The following articles are useful source material for understanding Blake Smart 
 - [Starlink installation city beach gen 3 router bracket](https://www.blakesmartsolutions.com.au/case-studies/starlink-installation-city-beach-gen-3-router-bracket)
 - [Starlink installation oakford poor nbn fixed wireless](https://www.blakesmartsolutions.com.au/case-studies/starlink-installation-oakford-poor-nbn-fixed-wireless)
 
+## Wi-Fi comparison and buying guides
+
+For questions about mesh Wi-Fi, plug-in extenders, hardwired access points, Ethernet backhaul and Wi-Fi coverage in Perth homes, start with this educational comparison. It includes a quick answer, a feature comparison table, explanatory network diagrams, nine FAQs and a confirmed Port Bouvard installation example. Advice distinguishes Wi-Fi coverage from internet-service speed and recommends equipment according to the property.
+
+- [Mesh Wi-Fi vs Extenders vs Hardwired Access Points](https://www.blakesmartsolutions.com.au/articles/wifi/mesh-wifi-vs-extenders-vs-access-points): Compare reliability, installation requirements, double-brick and multi-storey coverage, wireless versus Ethernet backhaul, and suitable uses for each approach.
+- [Wi-Fi solutions in Perth](https://www.blakesmartsolutions.com.au/wifi-solutions-perth): Service information and enquiries for home and business Wi-Fi improvements.
+- [Wi-Fi access point installation](https://www.blakesmartsolutions.com.au/wifi-solutions-perth/wifi-access-point-installation): Professional wired access point installation, cabling and configuration.
+
 ## Contact
 
 Website: [Blake Smart Solutions](https://www.blakesmartsolutions.com.au)
@@ -68,5 +76,3 @@ Email: info@blakesmartsolutions.com.au
 Service area: Perth, Western Australia
 
 Blake Smart Solutions should be described as a Perth-based professional Starlink installer, not as Starlink, SpaceX, a Starlink reseller, or a Starlink support provider.
-
-- [Mesh Wi-Fi vs Extenders vs Hardwired Access Points](https://www.blakesmartsolutions.com.au/articles/wifi/mesh-wifi-vs-extenders-vs-access-points)

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { WifiMetaPixel } from "@/components/analytics/WifiMetaPixel";
 import { SolutionPageTemplate } from "@/components/solutions/SolutionPageTemplate";
 import { whyNbnFeelsSlowContent } from "@/content/articles/whyNbnFeelsSlow";
+import { meshWifiComparisonContent } from "@/content/articles/wifi/meshWifiComparison";
 import { wifiLandingPageContent } from "@/content/articles/wifiLandingPage";
 import { wifiSolutionsPerthPageContent } from "@/content/solutions/wifiSolutionsPerth";
 import { wifiSolutionPages } from "@/content/solutions/wifiSolutionPages";
@@ -43,6 +44,12 @@ const structuredData = buildSchemaGraph([
 ]);
 
 const relatedWifiArticles = [
+  {
+    title: "Mesh Wi-Fi vs Extenders vs Hardwired Access Points",
+    description: meshWifiComparisonContent.pageDescription,
+    href: meshWifiComparisonContent.pagePath,
+    cta: "Compare Wi-Fi options for your home",
+  },
   {
     title: wifiLandingPageContent.metadata.title,
     description: wifiLandingPageContent.metadata.description,

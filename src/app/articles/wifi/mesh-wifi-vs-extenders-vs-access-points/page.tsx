@@ -32,14 +32,26 @@ export const metadata: Metadata = {
 };
 const faqs = article.faqs.map(faq => ({ question: faq.question, answer: faq.paragraphs.join("\n\n") }));
 const structuredData = buildSchemaGraph([
-  buildArticleNode({
-    headline: article.title,
-    description: article.pageDescription,
-    pageUrl: absoluteUrl(article.pagePath),
-    images: [heroImage, portBouvardImage, ...article.sections.flatMap(section => section.blocks.filter(block => block.kind === "photo"))],
-    datePublished: article.publishedTime,
-    dateModified: article.modifiedTime,
-  }),
+  {
+    ...buildArticleNode({
+      headline: article.title,
+      description: article.pageDescription,
+      pageUrl: absoluteUrl(article.pagePath),
+      images: [heroImage, portBouvardImage, ...article.sections.flatMap(section => section.blocks.filter(block => block.kind === "photo"))],
+      datePublished: article.publishedTime,
+      dateModified: article.modifiedTime,
+    }),
+    "@id": `${absoluteUrl(article.pagePath)}#article`,
+    url: absoluteUrl(article.pagePath),
+    inLanguage: "en-AU",
+    articleSection: "Wi-Fi and networking",
+    about: [
+      { "@type": "Thing", name: "Mesh Wi-Fi" },
+      { "@type": "Thing", name: "Wi-Fi extenders" },
+      { "@type": "Thing", name: "Hardwired wireless access points" },
+      { "@type": "Thing", name: "Ethernet backhaul" },
+    ],
+  },
   buildFaqPageNode(article.pagePath, faqs),
   {
     "@type": "BreadcrumbList",
