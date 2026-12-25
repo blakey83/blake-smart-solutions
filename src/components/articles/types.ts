@@ -20,7 +20,7 @@ export type ArticleTemplateProps = {
   author: string;
   publishedTime: string;
   modifiedTime: string;
-  quickAnswer?: string;
+  quickAnswer?: ReactNode;
   showTableOfContents?: boolean;
   sections: ArticleSectionData[];
   contextualLinks?: { phrase: string; href: string }[];

@@ -176,6 +176,9 @@ export default function SevenWaysToFixWifiPage() {
             >
               {guideSection.solutionsLink}
             </Link>
+            <p className="mt-4 text-sm leading-7 text-[var(--color-muted)]">
+              Choosing equipment? Compare <Link href="/articles/wifi/mesh-wifi-vs-extenders-vs-access-points" className="underline underline-offset-4">mesh Wi-Fi, extenders and hardwired access points</Link> for your Perth home.
+            </p>
           </div>
         </div>
       </section>

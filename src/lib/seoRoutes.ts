@@ -13,6 +13,7 @@ export const CORE_SERVICE_ROUTES = [
 ] as const;
 
 export const ARTICLE_RESOURCE_ROUTES = [
+  "/articles/wifi/mesh-wifi-vs-extenders-vs-access-points",
   "/articles/7-ways-to-fix-wifi",
   "/articles/is-starlink-worth-it",
   "/articles/starlink-installation-cost-perth",
