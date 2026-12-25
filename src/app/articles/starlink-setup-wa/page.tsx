@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import { StarlinkArticleAdvertisement } from "@/components/articles/StarlinkArticleAdvertisement";
 import { StarlinkReferralCta } from "../is-starlink-worth-it/StarlinkReferralCta";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -230,8 +232,11 @@ export default function StarlinkSetupWaPage() {
               </p>
               {section.paragraphs ? (
                 <div className="mt-4 space-y-4 text-base leading-7 text-[var(--color-muted)] sm:text-lg">
-                  {section.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
+                  {section.paragraphs.map((paragraph, paragraphIndex) => (
+                    <Fragment key={paragraph}>
+                      <p>{paragraph}</p>
+                      {paragraphIndex === 0 && <StarlinkArticleAdvertisement article="starlink-setup-wa" section={section.id} />}
+                    </Fragment>
                   ))}
                 </div>
               ) : null}

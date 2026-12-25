@@ -70,3 +70,15 @@ export function trackPhoneClick() {
     event_label: "Phone call CTA clicked",
   });
 }
+
+export function trackArticleAdvertisement(action: "impression" | "click", campaign: string, placement: string, creativeId = "default") {
+  if (typeof window === "undefined" || typeof window.gtag !== "function") return;
+  window.gtag("event", `article_ad_${action}`, {
+    event_category: "internal_promotion",
+    event_label: `Article advertisement ${action}`,
+    campaign_id: campaign,
+    ad_placement: placement,
+    creative_id: creativeId,
+    article_path: window.location.pathname,
+  });
+}

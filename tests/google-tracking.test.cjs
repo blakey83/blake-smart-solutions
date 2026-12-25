@@ -138,3 +138,18 @@ test('Google callback drives React phone text and dial targets across mounts and
   assert.equal(clicks, 1);
   assert.equal(suppliedHandler, 1);
 });
+
+test('article advertisement events retain placement and distinguish creative variants', () => {
+  const { context } = initialise();
+  context.location = { pathname: '/articles/where-to-book-starlink-installer-perth' };
+  const analytics = fs.readFileSync(path.join(__dirname, '../src/lib/analytics.ts'), 'utf8');
+  vm.runInContext(ts.transpileModule(analytics, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, context);
+  context.exports.trackArticleAdvertisement('impression', 'starlinkInstallation', 'after-dish-location', 'roof-mount-jarrahdale');
+  context.exports.trackArticleAdvertisement('click', 'starlinkInstallation', 'after-whats-included', 'permanent-install-clarkson');
+  const events = commands(context).filter(c => c[0] === 'event');
+  assert.deepEqual(events.map(e => [e[1], e[2].ad_placement, e[2].creative_id]), [
+    ['article_ad_impression', 'after-dish-location', 'roof-mount-jarrahdale'],
+    ['article_ad_click', 'after-whats-included', 'permanent-install-clarkson'],
+  ]);
+  assert.ok(events.every(e => e[2].campaign_id === 'starlinkInstallation' && e[2].article_path === context.location.pathname));
+});

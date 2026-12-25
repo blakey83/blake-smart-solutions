@@ -1,3 +1,4 @@
+import { StarlinkArticleAdvertisement } from "@/components/articles/StarlinkArticleAdvertisement";
 import { StarlinkReferralCta } from "../is-starlink-worth-it/StarlinkReferralCta";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -74,20 +75,22 @@ function ArticleImage({ image }: ArticleImageProps) {
   );
 }
 
-function Paragraphs({ paragraphs }: { paragraphs?: string[] }) {
+function Paragraphs({ paragraphs, sectionTitle }: { paragraphs?: string[]; sectionTitle?: string }) {
   if (!paragraphs?.length) {
     return null;
   }
 
   return (
     <>
-      {paragraphs.map((paragraph) => (
-        <p
-          key={paragraph}
-          className="text-base leading-7 text-[var(--color-muted)] sm:text-lg"
-        >
-          {paragraph}
-        </p>
+      {paragraphs.map((paragraph, index) => (
+        <Fragment key={paragraph}>
+          <p
+            className="text-base leading-7 text-[var(--color-muted)] sm:text-lg"
+          >
+            {paragraph}
+          </p>
+          {index === 0 && <StarlinkArticleAdvertisement article="what-makes-a-great-starlink-installer" section={sectionTitle} />}
+        </Fragment>
       ))}
     </>
   );
@@ -171,7 +174,7 @@ export default function WhatMakesAGreatStarlinkInstallerPage() {
                   {section.title}
                 </h2>
                 <div className="mt-5 space-y-5">
-                  <Paragraphs paragraphs={section.paragraphs} />
+                  <Paragraphs paragraphs={section.paragraphs} sectionTitle={section.title} />
                   <BulletList items={section.bullets} />
                   {section.subsections?.map((subsection) => (
                     <div key={subsection.title} className="space-y-3">

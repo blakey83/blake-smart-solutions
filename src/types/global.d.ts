@@ -11,10 +11,16 @@ declare global {
         | "handshake_trig"
         | "handshake_dec"
         | "phone_click"
-        | "starlink_referral_click",
+        | "starlink_referral_click"
+        | "article_ad_impression"
+        | "article_ad_click",
       params: {
-        event_category: "engagement" | "lead";
+        event_category: "engagement" | "lead" | "internal_promotion";
         event_label: string;
+        campaign_id?: string;
+        creative_id?: string;
+        ad_placement?: string;
+        article_path?: string;
         source?: string;
         default_message?: string;
         page_path?: string;

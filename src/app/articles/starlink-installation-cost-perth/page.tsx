@@ -1,3 +1,4 @@
+import { StarlinkArticleAdvertisement } from "@/components/articles/StarlinkArticleAdvertisement";
 import { ContextualArticleText } from "@/components/ContextualArticleText";
 import { StarlinkReferralCta } from "../is-starlink-worth-it/StarlinkReferralCta";
 import type { Metadata } from "next";
@@ -108,32 +109,34 @@ function ArticleImage({ image }: ArticleImageProps) {
   );
 }
 
-function Paragraphs({ paragraphs }: { paragraphs?: string[] }) {
+function Paragraphs({ paragraphs, sectionTitle }: { paragraphs?: string[]; sectionTitle?: string }) {
   if (!paragraphs?.length) {
     return null;
   }
 
   return (
     <>
-      {paragraphs.map((paragraph) => (
-        <p
-          key={paragraph}
-          className="text-base leading-7 text-[var(--color-muted)] sm:text-lg"
-        >
-          <ContextualArticleText
-            text={paragraph}
-            links={[
-              {
-                phrase: "request a quote",
-                href: "/articles/where-to-book-starlink-installer-perth",
-              },
-              {
-                phrase: "A recent Oakford install",
-                href: "/case-studies/starlink-installation-oakford-poor-nbn-fixed-wireless",
-              },
-            ]}
-          />
-        </p>
+      {paragraphs.map((paragraph, index) => (
+        <Fragment key={paragraph}>
+          <p
+            className="text-base leading-7 text-[var(--color-muted)] sm:text-lg"
+          >
+            <ContextualArticleText
+              text={paragraph}
+              links={[
+                {
+                  phrase: "request a quote",
+                  href: "/articles/where-to-book-starlink-installer-perth",
+                },
+                {
+                  phrase: "A recent Oakford install",
+                  href: "/case-studies/starlink-installation-oakford-poor-nbn-fixed-wireless",
+                },
+              ]}
+            />
+          </p>
+          {index === 0 && <StarlinkArticleAdvertisement article="starlink-installation-cost-perth" section={sectionTitle} />}
+        </Fragment>
       ))}
     </>
   );
@@ -215,7 +218,7 @@ export default function StarlinkInstallationCostPerthPage() {
                   {section.title}
                 </h2>
                 <div className="mt-5 space-y-5">
-                  <Paragraphs paragraphs={section.paragraphs} />
+                  <Paragraphs paragraphs={section.paragraphs} sectionTitle={section.title} />
                   <BulletList items={section.bullets} />
                 </div>
               </section>
